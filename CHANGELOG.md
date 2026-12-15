@@ -10,6 +10,14 @@ against their own target version only.
 
 ## [Unreleased]
 
+## [0.7.0] — 2026-12-15
+
+### Changed
+- Target DeepSeek Harness `0.3.0-rc.2`; compatible dependencies updated
+  (`cordis` `4.2.0`, `schemastery` `3.20.0`, client packages and React 19).
+- Added `engines.dsh` `^0.3.0-rc.2` and updated the DSH peer requirements so
+  the compatibility preflight accepts the 0.3 release.
+
 ## [0.6.0] — 2026-09-30
 
 ### Fixed

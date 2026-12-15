@@ -35,10 +35,11 @@ the original path for renames:
 
 ## Supported Harness version
 
-`0.2.0-rc.2` (the plugin peer-depends on the same `@deepseek-ai/*` package
-versions, `cordis` `^4.0.4` and `schemastery` `^3.18.4`). For older Harness
-releases use plugin `0.5.0` (`0.1.2-alpha.4`), `0.4.0` (`0.1.1-rc.1`) or `0.3.0`
-(`0.1.0-rc.7`).
+`0.3.0-rc.2` (the plugin declares `engines.dsh` `^0.3.0-rc.2`; its
+`@deepseek-ai/*` dependencies track the same release). For older Harness
+releases use plugin `0.6.0` (`0.2.0-rc.2`), `0.5.0` (`0.1.2-alpha.4`), `0.4.0`
+(`0.1.1-rc.1`) or `0.3.0` (`0.1.0-rc.7`). This release is `0.7.0`, matching the
+project's per-Harness-target minor release convention.
 
 ## Install
 

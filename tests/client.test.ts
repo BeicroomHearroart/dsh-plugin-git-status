@@ -1,11 +1,11 @@
 /**
  * Browser-half smoke test on a real Cordis Context: the plugin mounts the
  * `gitStatus` Remote namespace through a provider child plugin, a consumer
- * child plugin (which injects `remote.gitStatus`) registers the
+ * child plugin (which injects `remote:gitStatus`) registers the
  * `conversation.input.right` entry, and a third child registers the settings
  * page into `plugins.bundle.config` — but only while the Host serves this
  * plugin's settings entry. This is the regression test for the
- * "cannot get property remote.gitStatus without inject" failure and for the
+ * "cannot get property remote:gitStatus without inject" failure and for the
  * 0.2.0-rc.2 `settingsScope` → `configForms` migration.
  */
 
@@ -127,7 +127,7 @@ async function bench(options: { served: boolean }) {
     },
   })
 
-  // Minimal `remote` face whose `$mount` provides `remote.gitStatus`, mirroring
+  // Minimal `remote` face whose `$mount` provides `remote:gitStatus`, mirroring
   // the real Gateway ClientRemoteService.
   class FakeRemoteService extends Service {
     constructor(serviceCtx: Context) {
@@ -135,7 +135,7 @@ async function bench(options: { served: boolean }) {
     }
 
     async $mount(_contribution: unknown): Promise<() => Promise<void>> {
-      this.ctx.provide('remote.gitStatus', {
+      this.ctx.provide('remote:gitStatus', {
         status: (cwd?: string) => {
           calls.push(cwd)
           return Promise.resolve({ ok: true as const, value: makeSnapshot() })

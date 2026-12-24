@@ -10,6 +10,18 @@ against their own target version only.
 
 ## [Unreleased]
 
+## [0.8.0] — 2026-12-24
+
+### Changed
+- Target DeepSeek Harness `0.4.0-alpha.1`; compatible dependencies updated
+  (`cordis` `4.2.2-alpha.3`, `schemastery` `3.20.2-alpha.3`, client packages
+  and React 19).
+- Migrated the client Remote service key from `remote.gitStatus` to
+  `remote:gitStatus`, following the Cordis associated-service key change in
+  0.4.0-alpha.1. Property access on `ctx.remote.gitStatus` is unchanged.
+- Added `engines.dsh` `^0.4.0-alpha.1` and updated the DSH peer requirements so
+  the compatibility preflight accepts the 0.4 release.
+
 ## [0.7.0] — 2026-12-15
 
 ### Changed

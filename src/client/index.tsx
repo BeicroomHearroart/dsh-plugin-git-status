@@ -2,11 +2,11 @@
  * Browser half of dsh-plugin-git-status.
  *
  * The `gitStatus` Remote namespace is provided by `ctx.remote.$mount(...)`,
- * but consuming it (`ctx.remote.gitStatus`) requires the `remote.gitStatus`
+ * but consuming it (`ctx.remote.gitStatus`) requires the `remote:gitStatus`
  * service in `inject`. A single plugin cannot both mount the namespace and
  * inject it (that would deadlock), so the mount lives in a provider child
  * plugin and the panel in a consumer child plugin that waits on
- * `remote.gitStatus`. The settings page is a third child plugin: it binds this
+ * `remote:gitStatus`. The settings page is a third child plugin: it binds this
  * plugin's own Host settings entry through the shared `configForms` service.
  */
 
@@ -54,7 +54,7 @@ export function apply(ctx: ClientContext): void {
   ctx.effect(() => ctx.locale.register(NS, { zh, en }), 'git-status: locale')
 
   // Provider: mounts the gitStatus Remote namespace, which provides the
-  // `remote.gitStatus` service for the consumer child below.
+  // `remote:gitStatus` service for the consumer child below.
   ctx.plugin({
     name: 'git-status-remote',
     inject: ['remote'],
@@ -64,13 +64,13 @@ export function apply(ctx: ClientContext): void {
     },
   })
 
-  // Consumer: waits for `remote.gitStatus`, then registers the panel. The panel
+  // Consumer: waits for `remote:gitStatus`, then registers the panel. The panel
   // also mirrors the Host settings entry when this deployment serves it, so a
   // save restarts its auto-refresh timer immediately; the Remote value stands
   // in everywhere else, which keeps the panel working without the settings UI.
   ctx.plugin({
     name: 'git-status-panel',
-    inject: ['slots', 'remote', 'remote.gitStatus', 'locale'],
+    inject: ['slots', 'remote', 'remote:gitStatus', 'locale'],
     apply: (panelCtx: ClientContext): void => {
       const pollWatch = watchRefreshInterval(panelCtx)
       panelCtx.slots.inject('conversation.input.right', () => panelCtx.slots.register({
